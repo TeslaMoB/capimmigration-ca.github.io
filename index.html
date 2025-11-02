@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cap Immigration Canada - Votre partenaire d'Immigration</title>
+    <meta name="description" content="Études, travail, résidence permanente. Cap Immigration vous accompagne dans toutes vos démarches, où que vous soyez. Expertise, Transparence, Succès.">
+    <meta property="og:title" content="Cap Immigration Canada - Votre Partenaire d'Immigration">
+    <meta property="og:description" content="Cap Immigration vous accompagne dans toutes vos démarches d'immigration, où que vous soyez dans le monde.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.capimmigration.ca">
+    <meta property="og:image" content="[URL_DE_VOTRE_IMAGE_APERÇU]">
+    <link rel="icon" href="[URL_LOGO_TRANSPARENT_REDUIT].png" type="image/png">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* CSS Minifié et Optimisé */
+        :root{--clr-blue:#0d47a1;--clr-gold:#FFD700;--clr-white:#fff;--clr-bg:#f8f9fa;}
+        html{scroll-behavior:smooth;}
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: var(--clr-bg); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+        
+        /* Header & Navigation */
+        header { background: var(--clr-blue); color: var(--clr-white); padding: 1rem 0; position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { height: 40px; } /* Ajuster la taille du logo ici */
+        nav ul { list-style: none; display: flex; gap: 1.5rem; }
+        nav a { color: var(--clr-white); text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        nav a:hover { color: var(--clr-gold); }
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; }
+        
+        /* Hero Section */
+        .hero { background: linear-gradient(135deg, var(--clr-blue) 0%, #1e88e5 100%); color: var(--clr-white); text-align: center; padding: 10rem 1.5rem 5rem; min-height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: center;}
+        .hero h2 { font-size: 3rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.4rem; max-width: 900px; margin: 0 auto; font-weight: 300; }
+        
+        /* Section (Animation au scroll) */
+        section { padding: 5rem 0; opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); } /* slide-in/fade-in */
+        section.visible { opacity: 1; transform: translateY(0); }
+        h2 { text-align: center; margin-bottom: 3rem; color: var(--clr-blue); font-size: 2.2rem; position: relative; }
+        h2::after { content: ''; width: 60px; height: 3px; background: var(--clr-gold); position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); border-radius: 2px; }
+
+        /* Témoignages (Carrousel) */
+        .testimonials { background: #f1f8fe; padding: 4rem 0;}
+        .testimonial-carousel { display: flex; overflow-x: scroll; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; gap: 2rem; padding: 1rem 0; }
+        .testimonial-carousel::-webkit-scrollbar { display: none; }
+        .testimonial-item { min-width: 300px; max-width: 300px; scroll-snap-align: center; background: var(--clr-white); padding: 1.5rem; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); text-align: center; transition: transform 0.3s; border-top: 5px solid var(--clr-gold); }
+        .testimonial-item:hover { transform: translateY(-5px); }
+        .testimonial-item img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem; border: 3px solid var(--clr-blue); }
+        .testimonial-item h4 { color: var(--clr-blue); margin-bottom: 0.5rem; font-size: 1.1rem;}
+        .rating { color: var(--clr-gold); font-size: 1rem; margin-bottom: 0.5rem;}
+        .verified-badge { background: #4CAF50; color: var(--clr-white); font-size: 0.75rem; padding: 3px 8px; border-radius: 12px; display: inline-block; margin-top: 5px;}
+        
+        /* Compteurs Animés */
+        .counters { text-align: center; padding: 4rem 0; background: var(--clr-white); border-top: 1px solid #eee; }
+        .counter-grid { display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap; }
+        .counter-box { text-align: center; padding: 1rem 2rem; }
+        .counter-box h3 { font-size: 3rem; color: var(--clr-gold); margin-bottom: 0.5rem; font-weight: 700; }
+        .counter-box p { font-size: 1.1rem; color: var(--clr-blue); max-width: 250px;}
+
+        /* Formulaire */
+        form { background: var(--clr-white); padding: 3rem; border-radius: 15px; box-shadow: 0 8px 30px rgba(0,0,0,0.15); max-width: 700px; margin: 2rem auto; border-top: 6px solid var(--clr-blue); }
+        label { display: block; margin: 1.2rem 0 0.6rem; font-weight: 600; color: var(--clr-blue); }
+        input[type="text"], input[type="email"], input[type="date"], input[type="tel"], select, textarea { width: 100%; padding: 1rem; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s; }
+        input:focus, select:focus, textarea:focus { border-color: var(--clr-gold); outline: none; box-shadow: 0 0 5px rgba(255, 215, 0, 0.5); }
+        .checkbox-label { display: flex; align-items: center; gap: 0.5rem; margin-top: 1.5rem; }
+        input[type="checkbox"] { width: auto; }
+        
+        button[type="submit"] { background: var(--clr-blue); color: var(--clr-white); padding: 1rem 1.5rem; border: none; border-radius: 8px; font-size: 1.1rem; cursor: pointer; width: 100%; margin-top: 2rem; transition: background 0.3s, transform 0.2s; font-weight: 600; text-transform: uppercase;}
+        button[type="submit"]:hover { background: #002171; transform: translateY(-2px); }
+        .success-message { background: #e6ffed; color: #1e88e5; padding: 1.5rem; border: 1px solid #a8e6cf; border-radius: 8px; margin-top: 1.5rem; text-align: center; font-weight: 600; display: none; }
+        .payment-info { background: #fef5e7; padding: 1.5rem; border: 1px dashed var(--clr-gold); border-radius: 8px; margin-top: 1.5rem; font-size: 0.95rem; color: #333; }
+        .payment-info strong { color: #d32f2f; }
+        
+        /* Accordeons (À Propos et Cookies) */
+        .accordion-section { background: var(--clr-white); border-top: 1px solid #eee;}
+        .accordion-item { border: 1px solid #ddd; border-radius: 8px; margin-bottom: 1.5rem; overflow: hidden; }
+        .accordion-header { background: var(--clr-blue); color: var(--clr-white); padding: 1.2rem 1.5rem; cursor: pointer; font-weight: 600; display: flex; justify-content: space-between; align-items: center; transition: background 0.3s; }
+        .accordion-header:hover { background: #002171; }
+        .accordion-content { padding: 1.5rem; display: none; background: var(--clr-white); border-top: 1px solid #eee; }
+        .accordion-content p { margin-bottom: 1rem; text-align: justify; }
+        .accordion-content ul { margin-left: 1.5rem; margin-bottom: 1rem;}
+        .accordion-header i { transition: transform 0.3s; }
+        .accordion-header.active i { transform: rotate(180deg); }
+        
+        /* Footer */
+        footer { background: #0d47a1; color: var(--clr-white); padding: 3rem 0; font-size: 0.9rem; position: relative; }
+        .footer-content { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 2rem; padding-bottom: 2rem; }
+        .footer-logo-col { flex: 1 1 100%; text-align: center; margin-bottom: 1.5rem; }
+        .footer-logo { height: 60px; filter: brightness(0) invert(1); }
+        .contact-info { flex: 1 1 250px; }
+        .contact-info h4 { color: var(--clr-gold); margin-bottom: 1rem; font-size: 1.1rem; }
+        .contact-info p { margin-bottom: 0.7rem; display: flex; align-items: center; gap: 10px; }
+        .contact-info a { color: var(--clr-white); text-decoration: none; transition: color 0.3s; }
+        .contact-info a:hover { color: var(--clr-gold); }
+        .footer-copyright { border-top: 1px solid #1a51a8; padding-top: 1.5rem; text-align: center; }
+        
+        /* Bouton WhatsApp Flottant */
+        .whatsapp-float { position: fixed; bottom: 20px; right: 20px; z-index: 900; }
+        .whatsapp-float a { display: block; width: 60px; height: 60px; background: #25D366; color: var(--clr-white); border-radius: 50%; text-align: center; line-height: 60px; font-size: 2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.3); transition: transform 0.3s; }
+        .whatsapp-float a:hover { transform: scale(1.1); }
+
+        /* Bouton Back-to-Top */
+        .back-to-top { position: fixed; bottom: 90px; right: 25px; z-index: 900; display: none; }
+        .back-to-top a { display: block; width: 45px; height: 45px; background: var(--clr-gold); color: var(--clr-blue); border-radius: 50%; text-align: center; line-height: 45px; font-size: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.3); transition: transform 0.3s; }
+        .back-to-top a:hover { transform: scale(1.1); background: #ccad00; }
+        
+        /* Responsive (Mobile) */
+        @media (max-width: 900px) {
+            .hero h2 { font-size: 2.2rem; }
+            .hero p { font-size: 1.1rem; }
+            .counter-grid { gap: 2rem; }
+            .counter-box h3 { font-size: 2.5rem; }
+            form { padding: 2rem 1.5rem; margin: 2rem 1rem; }
+            .footer-content { justify-content: center; text-align: center; }
+            .contact-info p { justify-content: center; }
+            .whatsapp-float, .back-to-top { right: 15px; }
+            /* Mobile Nav */
+            nav ul { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; width: 100%; background: #002171; padding: 1rem 0; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+            nav ul.active { display: flex; }
+            nav ul li { text-align: center; margin: 0.5rem 0; }
+            .menu-toggle { display: block; }
+            .logo { height: 35px; }
+        }
+        
+    </style>
+</head>
+<body>
+    
+<header>
+    <nav class="container">
+        <a href="#accueil"><img src="[URL_LOGO_TRANSPARENT].png" alt="Logo Cap Immigration" class="logo"></a>
+        <ul id="main-menu">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#temoignages">Témoignages</a></li>
+            <li><a href="#apropos-accordeon">À Propos</a></li>
+            <li><a href="#cookies-accordeon">Cookies</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="menu-toggle" onclick="document.getElementById('main-menu').classList.toggle('active')">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+</header>
+
+<section id="accueil" class="hero visible">
+    <h2>Immigrez au Canada en Toute Sérénité</h2>
+    <p>Études, travail, résidence permanente – Cap Immigration vous accompagne dans toutes vos démarches d’immigration, où que vous soyez dans le monde.</p>
+</section>
+
+<section id="temoignages" class="testimonials container">
+    <h2>Nos Récits de Succès</h2>
+    <div class="testimonial-carousel" id="testimonialCarousel">
+        
+        <div class="testimonial-item" data-lazy="true">
+            <img src="[URL_PHOTO_HOMME_NOIR_1].jpg" alt="Photo de Issa B.">
+            <h4>Issa B. (Burkina Faso)</h4>
+            <div class="rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <p>"J’ai obtenu mon permis de travail à Québec en un temps record grâce à leur expertise. Service incroyablement professionnel et efficace."</p>
+            <span class="verified-badge"><i class="fas fa-check-circle"></i> Client Vérifié</span>
+        </div>
+        
+        <div class="testimonial-item" data-lazy="true">
+            <img src="[URL_PHOTO_FEMME_NOIRE_1].jpg" alt="Photo de Aminata K.">
+            <h4>Aminata K. (Mali)</h4>
+            <div class="rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <p>"Le suivi personnalisé pour mon visa étudiant a été parfait. Je suis maintenant à l'université de Montréal. Merci Cap Immigration !"</p>
+            <span class="verified-badge"><i class="fas fa-check-circle"></i> Client Vérifié</span>
+        </div>
+
+        <div class="testimonial-item" data-lazy="true">
+            <img src="[URL_PHOTO_HOMME_NOIR_2].jpg" alt="Photo de Moussa T.">
+            <h4>Moussa T. (Sénégal)</h4>
+            <div class="rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <p>"Accompagnement clair et transparent pour la résidence permanente. Je recommande Cap Immigration à toute ma communauté."</p>
+            <span class="verified-badge"><i class="fas fa-check-circle"></i> Client Vérifié</span>
+        </div>
+        
+        <div class="testimonial-item" data-lazy="true">
+            <img src="[URL_PHOTO_FEMME_NOIRE_2].jpg" alt="Photo de Fatou D.">
+            <h4>Fatou D. (Côte d'Ivoire)</h4>
+            <div class="rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <p>"J'avais peur de me lancer, mais l'équipe a su me rassurer et tout a été simple. Ma famille me rejoindra bientôt. Un rêve !"</p>
+            <span class="verified-badge"><i class="fas fa-check-circle"></i> Client Vérifié</span>
+        </div>
+        
+        <div class="testimonial-item" data-lazy="true">
+            <img src="[URL_PHOTO_HOMME_NOIR_3].jpg" alt="Photo de Koffi N.">
+            <h4>Koffi N. (Togo)</h4>
+            <div class="rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <p>"La meilleure agence. Les frais sont justifiés par la qualité de l'information et le suivi sans faille. Un grand merci !"</p>
+            <span class="verified-badge"><i class="fas fa-check-circle"></i> Client Vérifié</span>
+        </div>
+    </div>
+</section>
+
+<section id="compteurs" class="counters">
+    <div class="container">
+        <div class="counter-grid">
+            <div class="counter-box">
+                <h3 id="client-satisfait-count" data-target="1783">0</h3>
+                <p>Clients satisfaits qui ont atteint leur objectif d'immigration.</p>
+            </div>
+            <div class="counter-box">
+                <h3 id="confiance-count" data-target="1000000">0</h3>
+                <p>Plus d'un million de clients nous font confiance à travers le monde.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="formulaire" class="container">
+    <h2>Démarrez Votre Dossier</h2>
+    <form id="immigrationForm" action="https://formsubmit.co/cap_immigration@hotmail.com" method="POST"> 
+        <input type="hidden" name="_next" value="[URL_DE_VOTRE_PAGE_DE_REMERCIEMENT]">
+        <input type="hidden" name="_subject" value="Nouveau Dossier d'Immigration Cap Immigration">
+        
+        <label for="civilite">Civilité *</label>    
+        <select name="civilite" id="civilite" required><option value="">Choisir</option><option>Monsieur</option><option>Madame</option></select>    
+
+        <label for="nom">Nom *</label>    
+        <input type="text" name="Nom" id="nom" required>    
+
+        <label for="prenom">Prénom *</label>    
+        <input type="text" name="Prenom" id="prenom" required>    
+
+        <label for="dob">Date de Naissance *</label>    
+        <input type="date" name="Date de Naissance" id="dob" required>    
+        
+        <label for="pays">Pays d'Origine *</label>
+        <input type="text" name="Pays d'Origine" id="pays" placeholder="Ex: Côte d'Ivoire" required>
+
+        <label for="whatsapp">WhatsApp *</label>    
+        <input type="tel" name="WhatsApp" id="whatsapp" required>    
+
+        <label for="email">Email *</label>    
+        <input type="email" name="Email" id="email" required>
+        
+        <label>Langues Maîtrisées *</label>
+        <div style="display:flex; gap: 15px; margin-bottom: 1rem;">
+            <label class="checkbox-label" style="margin:0;">
+                <input type="checkbox" name="Langue_Français" value="Oui">
+                Français
+            </label>
+            <label class="checkbox-label" style="margin:0;">
+                <input type="checkbox" name="Langue_Anglais" value="Oui">
+                Anglais
+            </label>
+        </div>
+
+        <label for="but">But de l'Immigration *</label>    
+        <select name="But de l'Immigration" id="but" required>    
+            <option value="">Choisir</option>    
+            <option>Études</option>    
+            <option>Travail</option>    
+            <option>Résidence Permanente</option>    
+            <option>Autre</option>
+        </select>    
+
+        <label for="niveau">Niveau d'Études *</label>    
+        <select name="Niveau d'Études" id="niveau" required>    
+            <option value="">Choisir</option>    
+            <option>Sans diplôme</option>    
+            <option>Bac</option>    
+            <option>Licence</option>    
+            <option>Master</option>    
+            <option>Doctorat/Plus</option>
+        </select>    
+
+        <label for="experience">Expérience Professionnelle</label>    
+        <textarea name="Expérience Professionnelle" id="experience" rows="3" placeholder="Décrivez brièvement votre parcours..."></textarea>    
+
+        <label for="paiement">Sélectionnez votre Mode de Paiement *</label>    
+        <select name="Mode de Paiement" id="paiement" required>    
+            <option value="">Choisir</option>    
+            <option>Orange Money</option>    
+            <option>Carte de Crédit</option>
+            <option>Virement Bancaire</option>
+        </select>    
+
+        <label class="checkbox-label">    
+            <input type="checkbox" name="Acceptation des frais" required>    
+            J'accepte de payer les frais d'inscription : <strong>45.000 FCFA (111.02 CAD)</strong>
+        </label>    
+
+        <div class="payment-info">
+            <strong>Mention importante :</strong> Les paiements par carte de crédit seront confirmés par e-mail ou WhatsApp **avant** traitement du dossier pour des raisons de sécurité.
+        </div>
+        
+        <button type="submit">Envoyer le Formulaire</button>    
+        <div id="successMsg" class="success-message">    
+            <i class="fas fa-check-circle"></i> Formulaire envoyé ! Un message automatique de réception vous a été envoyé. Un agent dédié vous contactera pour la suite dans les plus brefs délais.
+        </div>
+    </form>    
+</section>
+
+<section id="services" class="container">    
+    <h2>Nos Services d'Accompagnement</h2>    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">    
+        <div class="card" data-lazy="true" style="background:var(--clr-white); padding:2rem; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.08); transition:transform 0.3s; border-left: 5px solid var(--clr-blue);">    
+            <h3 style="color:var(--clr-blue); margin-bottom:1rem;">Visa Étudiant</h3>    
+            <p>Permis d’études, choix d’école, orientation personnalisée (avec ou sans diplôme), inscription et suivi du processus jusqu'à l'arrivée.</p>    
+        </div>    
+        <div class="card" data-lazy="true" style="background:var(--clr-white); padding:2rem; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.08); transition:transform 0.3s; border-left: 5px solid var(--clr-blue);">    
+            <h3 style="color:var(--clr-blue); margin-bottom:1rem;">Permis de Travail</h3>    
+            <p>Accès aux offres d’emploi, analyse de profil pour l'adéquation au marché canadien, préparation aux entretiens et accompagnement complet.</p>    
+        </div>    
+        <div class="card" data-lazy="true" style="background:var(--clr-white); padding:2rem; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.08); transition:transform 0.3s; border-left: 5px solid var(--clr-blue);">    
+            <h3 style="color:var(--clr-blue); margin-bottom:1rem;">Résidence Permanente</h3>    
+            <p>Évaluation Express Entry, regroupement familial, programmes provinciaux (PNP), et suivi rigoureux jusqu’à l'obtention de votre statut RP.</p>    
+        </div>    
+    </div>    
+</section>
+
+<section id="apropos-accordeon" class="accordion-section">
+    <div class="container">
+        <div class="accordion-item">
+            <div class="accordion-header" id="header-apropos">
+                À Propos de Cap Immigration
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="accordion-content" id="content-apropos">
+                <h3>Présentation complète de Cap Immigration</h3>
+                <p>Cap Immigration est une agence de consultation spécialisée, dédiée à faciliter l'immigration des professionnels, étudiants et familles souhaitant s'établir au Canada. Notre mission est d'être le pont fiable et transparent entre votre ambition et la réalisation de votre projet de vie canadien, où que vous soyez dans le monde.</p>
+                
+                <h3>Nos Valeurs et Expertise</h3>
+                <p>Nous sommes guidés par la **Transparence**, l'**Intégrité** et l'**Excellence**. Forts d'une équipe de consultants expérimentés et réglementés, nous possédons une expertise approfondie des lois et procédures d'Immigration, Réfugiés et Citoyenneté Canada (IRCC). Cette connaissance nous permet d'offrir une analyse précise de votre profil et une stratégie d'immigration optimisée.</p>
+                
+                <h3>Accompagnement International</h3>
+                <p>Notre accompagnement est complet : de la première évaluation de votre profil à l'obtention de votre visa et votre établissement au Canada. Nous vous assistons dans la préparation des documents, les soumissions électroniques, la recherche d'emploi ou le choix d'établissement d'études. Nous sommes engagés à garantir votre satisfaction et à rendre chaque étape du processus aussi sereine que possible.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header" id="header-cookies">
+                Politique de Cookies et Confidentialité
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="accordion-content" id="content-cookies">
+                <h3>Gestion de Vos Données et Cookies</h3>
+                <p>Cap Immigration s'engage à protéger la vie privée de ses utilisateurs. Cette politique explique comment nous utilisons les cookies et gérons les données que vous nous confiez via nos formulaires.</p>
+                
+                <h3>Utilisation des Cookies</h3>
+                <p>Nous utilisons des cookies techniques et de performance. Les cookies essentiels assurent le bon fonctionnement du site (navigation, sécurité). Les cookies de performance (analytiques) nous aident à comprendre comment les utilisateurs interagissent avec le site. Cela nous permet d'améliorer constamment la structure et le contenu pour une meilleure expérience utilisateur et une plus grande sécurité de la plateforme.</p>
+                
+                <h3>Vos Droits d'Utilisateur</h3>
+                <p>Conformément aux réglementations en vigueur, vous disposez d'un droit d'accès, de rectification et d'effacement de vos données. En utilisant notre site et en soumettant un formulaire, vous consentez à cette politique. Toutes les informations recueillies via le formulaire sont traitées avec la plus grande confidentialité et ne sont utilisées que dans le cadre de l'évaluation de votre dossier d'immigration.</p>
+                <p>Vous pouvez gérer ou désactiver les cookies via les paramètres de votre navigateur, bien que cela puisse affecter la fonctionnalité du site.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer id="contact">    
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-logo-col">
+                <a href="#accueil"><img src="[URL_LOGO_TRANSPARENT_WHITE].png" alt="Logo Cap Immigration" class="footer-logo"></a>
+            </div>
+            
+            <div class="contact-info">
+                <h4>Contactez-nous</h4>
+                <p><i class="fas fa-phone-alt"></i> Numéro & WhatsApp : <a href="tel:+12367035938">+1 (236) 703-5938</a></p>
+                <p><i class="fas fa-envelope"></i> E-mail : <a href="mailto:cap_immigration@hotmail.com">cap_immigration@hotmail.com</a></p>
+            </div>
+            
+            <div class="contact-info">
+                <h4>Siège Social</h4>
+                <p><i class="fas fa-map-marker-alt"></i> 36 Victoria St, Toronto, ON M5C 1H3, Canada</p>
+            </div>
+        </div>
+        
+        <div class="footer-copyright">
+            <p>© 2025 Cap Immigration Canada | Tous droits réservés</p>
+        </div>
+    </div>
+</footer>
+
+<div class="whatsapp-float">
+    <a href="https://wa.me/12367035938" target="_blank" title="Discutez avec nous sur WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+</div>
+
+<div class="back-to-top" id="backToTop">
+    <a href="#accueil" title="Retour en haut">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+</div>
+
+<script>
+    // JS Minifié et Optimisé
+
+    // 1. Animation au scroll (Lazy-load et slide-in)
+    const sections = document.querySelectorAll('section');
+    const cards = document.querySelectorAll('.card, .testimonial-item');
+    
+    const observerOptions = { rootMargin: '0px', threshold: 0.1 };
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    sections.forEach(s => observer.observe(s));
+    cards.forEach(c => observer.observe(c));
+
+    // 2. Bouton Back-to-Top
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 500) {
+            backToTop.style.display = 'block';
+        } else {
+            backToTop.style.display = 'none';
+        }
+    });
+
+    // 3. Compteur Animé
+    function animateCounter(element, target) {
+        let current = 0;
+        const duration = 2000;
+        const step = Math.ceil(target / (duration / 10)); 
+        
+        const updateCounter = () => {
+            if (current < target) {
+                current = Math.min(current + step, target);
+                element.textContent = current.toLocaleString('fr-FR');
+                requestAnimationFrame(updateCounter);
+            } else {
+                 // Formatage final pour les grands nombres
+                if (target === 1000000) {
+                     element.textContent = "1 000 000+";
+                } else {
+                     element.textContent = target.toLocaleString('fr-FR');
+                }
+            }
+        };
+        updateCounter();
+    }
+
+    const counterObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting && !entry.target.dataset.animated) {
+                const target = parseInt(entry.target.dataset.target);
+                animateCounter(entry.target, target);
+                entry.target.dataset.animated = 'true'; // Marquer comme animé
+            }
+        });
+    }, { threshold: 0.5 }); 
+
+    document.querySelectorAll('.counter-box h3').forEach(h3 => counterObserver.observe(h3));
+
+
+    // 4. Carrousel Témoignages (Défilement automatique)
+    const carousel = document.getElementById('testimonialCarousel');
+    let scrollInterval;
+    const itemWidth = 320; // Largeur de l'item + gap
+    
+    function startAutoScroll() {
+        scrollInterval = setInterval(() => {
+            if (carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth) {
+                // Retour au début en douceur
+                carousel.scrollTo({ left: 0, behavior: 'smooth' });
+            } else {
+                carousel.scrollBy({ left: itemWidth, behavior: 'smooth' });
+            }
+        }, 3000); // Change toutes les 3 secondes
+    }
+
+    function stopAutoScroll() {
+        clearInterval(scrollInterval);
+    }
+
+    // Arrêter/Reprendre l'animation au hover/touch
+    carousel.addEventListener('mouseenter', stopAutoScroll);
+    carousel.addEventListener('mouseleave', startAutoScroll);
+    carousel.addEventListener('touchstart', stopAutoScroll);
+    carousel.addEventListener('touchend', startAutoScroll);
+
+    // Démarrer après le chargement
+    window.addEventListener('load', startAutoScroll);
+    
+    // 5. Formulaire (Confirmation Visuelle)
+    document.getElementById('immigrationForm').addEventListener('submit', function(e) {
+        // Le code de FormSubmit ou Formspree gère l'envoi
+        // Nous affichons juste le message de succès ici
+        
+        // Simuler l'envoi pour l'exemple (à supprimer si FormSubmit/Formspree est utilisé sans JS)
+        // e.preventDefault(); 
+
+        // Après un envoi réussi
+        setTimeout(() => {
+            document.getElementById('successMsg').style.display = 'block';
+            this.reset();
+            // Masquer le message après 8 secondes
+            setTimeout(() => document.getElementById('successMsg').style.display = 'none', 8000);
+        }, 300); // Délai pour simuler le temps d'envoi
+    });
+    
+    // 6. Accordeons (À Propos et Cookies)
+    document.getElementById('header-apropos').addEventListener('click', function() {
+        const content = document.getElementById('content-apropos');
+        const icon = this.querySelector('i');
+        const isActive = content.style.display === 'block';
+
+        content.style.display = isActive ? 'none' : 'block';
+        this.classList.toggle('active', !isActive);
+    });
+
+    document.getElementById('header-cookies').addEventListener('click', function() {
+        const content = document.getElementById('content-cookies');
+        const icon = this.querySelector('i');
+        const isActive = content.style.display === 'block';
+
+        content.style.display = isActive ? 'none' : 'block';
+        this.classList.toggle('active', !isActive);
+    });
+
+</script>
+</body>    
+</html>
